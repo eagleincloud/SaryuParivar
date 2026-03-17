@@ -1,0 +1,571 @@
+<!doctype html>
+{% load static %}
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="/media/saryu-parivaar-logo.png?v=4">
+  <title>Saryu Parivar - My Profile</title>
+  <link rel="stylesheet" href="https://unpkg.com/simplebar@latest/dist/simplebar.css"/>
+  <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/metisMenu/3.0.7/metisMenu.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+  <style>
+    .profile-header-card {
+      background: linear-gradient(135deg, #f97718 0%, #ff8c42 100%);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 30px rgba(249, 119, 24, 0.3);
+    }
+    .profile-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      display: block;
+      border: 5px solid white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .profile-avatar-placeholder {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.2);
+      border: 5px solid white;
+      font-size: 64px;
+      color: white;
+    }
+    .profile-name {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .profile-email {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+    .profile-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.3);
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f97718;
+      margin: 30px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid #ffecce;
+    }
+    .form-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1F2937;
+    }
+    /* iOS-style form controls - using global styles from style.css */
+    .form-control {
+      /* All styles inherited from global iOS form styles in style.css */
+    }
+    .file-input-wrapper {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .file-input-label {
+      display: block;
+      padding: 16px;
+      background: #ffecce;
+      border: 2px dashed #f97718;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #f97718;
+      font-weight: 600;
+    }
+    .file-input-label:hover {
+      background: rgba(249, 119, 24, 0.1);
+    }
+    .file-input-wrapper input[type="file"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #f97718 0%, #ff8c42 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 16px 40px;
+      cursor: pointer;
+      margin-top: 30px;
+      box-shadow: 0 4px 15px rgba(249, 119, 24, 0.3);
+      transition: all 0.3s ease;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(249, 119, 24, 0.4);
+    }
+    
+    /* Mobile Navigation Menu Styles */
+    .mobile-nav-menu {
+      margin-right: 15px;
+    }
+    
+    .mobile-menu-btn {
+      background: linear-gradient(135deg, #f97718 0%, #ff8c42 100%);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(249, 119, 24, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .mobile-menu-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(249, 119, 24, 0.4);
+      color: white;
+    }
+    
+    .mobile-dropdown-menu {
+      min-width: 250px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(249, 119, 24, 0.1);
+      margin-top: 10px;
+      padding: 8px 0;
+    }
+    
+    .mobile-dropdown-menu .dropdown-item {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+      color: #6c757d;
+      font-weight: 500;
+    }
+    
+    .mobile-dropdown-menu .dropdown-item i {
+      font-size: 20px;
+      width: 24px;
+      text-align: center;
+      color: #f97718;
+    }
+    
+    .mobile-dropdown-menu .dropdown-item:hover,
+    .mobile-dropdown-menu .dropdown-item.active {
+      background: #ffecce;
+      color: #f97718;
+    }
+    
+    .mobile-dropdown-menu .dropdown-divider {
+      margin: 8px 0;
+      border-color: rgba(249, 119, 24, 0.1);
+    }
+    
+    @media (min-width: 768px) {
+      .mobile-nav-menu {
+        display: none !important;
+      }
+    }
+    
+    /* Ensure sidebar styles are not overridden - Important for alignment */
+    .wrapper .sidebar_wrapper .metisMenu,
+    .sidebar_wrapper .metisMenu {
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu li,
+    .sidebar_wrapper .metisMenu li {
+      margin: 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu li a,
+    .sidebar_wrapper .metisMenu li a {
+      display: flex !important;
+      align-items: center !important;
+      padding: 12px 15px !important;
+      color: #6c757d !important;
+      text-decoration: none !important;
+      transition: all 0.3s ease !important;
+      border: none !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu li a .parent-icon,
+    .sidebar_wrapper .metisMenu li a .parent-icon {
+      font-size: 24px !important;
+      line-height: 1 !important;
+      width: 40px !important;
+      min-width: 40px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu li a .menu-title,
+    .sidebar_wrapper .metisMenu li a .menu-title {
+      margin-left: 10px !important;
+      flex: 1 !important;
+      white-space: nowrap !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu li a:hover,
+    .wrapper .sidebar_wrapper .metisMenu li.mm-active > a,
+    .sidebar_wrapper .metisMenu li a:hover,
+    .sidebar_wrapper .metisMenu li.mm-active > a {
+      color: #f97718 !important;
+      background: #ffecce !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu .mm-collapse,
+    .sidebar_wrapper .metisMenu .mm-collapse {
+      list-style: none !important;
+      padding-left: 0 !important;
+      margin: 0 !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu .mm-collapse li,
+    .sidebar_wrapper .metisMenu .mm-collapse li {
+      list-style: none !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu .mm-collapse li a,
+    .sidebar_wrapper .metisMenu .mm-collapse li a {
+      padding-left: 55px !important;
+      font-size: 14px !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+    
+    .wrapper .sidebar_wrapper .metisMenu .mm-collapse li a i,
+    .sidebar_wrapper .metisMenu .mm-collapse li a i {
+      margin-right: 8px !important;
+      font-size: 16px !important;
+      flex-shrink: 0 !important;
+    }
+  </style>
+</head>
+<body class=" bg-[#ffecce]">
+
+  <!-- dashboard -->
+  <section class="wrapper">
+    <div class="sidebar_wrapper" data-simplebar>
+      <div class="simplebar-wrapper">
+        <div class="simplebar-height-auto-observer-wrapper">
+          <div class="simplebar-height-auto-observer"></div>
+        </div>
+        <div class="simplebar-mask">
+          <div class="simplebar-offset">
+            <div class="simplebar-content-wrapper">
+              <div class="simplebar-content mm-active">
+                <div class="sidebar-header">
+                  <div style="position: relative; display: inline-block; padding: 12px; background: radial-gradient(circle, rgba(249, 119, 24, 0.15) 0%, transparent 75%); border-radius: 50%; box-shadow: 0 0 30px rgba(249, 119, 24, 0.2);">
+                    <div style="position: relative; border-radius: 50%; overflow: hidden; padding: 4px; background: linear-gradient(135deg, rgba(249, 119, 24, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);">
+                      <img src="/media/saryu-parivaar-logo.png?v=4" class="logo w-36" style="max-width: 200px; height: auto; border-radius: 50%; display: block; filter: drop-shadow(0 4px 12px rgba(249, 119, 24, 0.3)); position: relative; z-index: 1;" alt="Saryu Parivar Logo">
+                      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 50%; box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.6), inset 0 0 60px rgba(249, 119, 24, 0.2); pointer-events: none; z-index: 2;"></div>
+                      <div style="position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px; border-radius: 50%; background: linear-gradient(135deg, rgba(249, 119, 24, 0.4), rgba(255, 140, 66, 0.2), rgba(249, 119, 24, 0.4)); filter: blur(8px); z-index: 0; opacity: 0.7;"></div>
+                    </div>
+                  </div>
+                  <div class="toggle-icon m-auto">
+                    <a href="{% url 'all_profiles' %}" aria-label="Back to dashboard" title="Back to dashboard" style="display:flex;align-items:center;justify-content:center;text-decoration:none;">
+                      <i class="bx bx-arrow-to-left"></i>
+                    </a>
+                  </div>
+                </div>
+                {% include 'includes/sidebar.html' %}
+              </div>              
+            </div>
+          </div>
+        </div>
+        <div class="simplebar-placeholder"></div>
+      </div>
+      <div class="simplebar-track simplebar-horizontal" style="visibility: hidden;">
+        <div class="simplebar-scrollbar" style="width: 0px; display: none;"></div>
+      </div>
+      <div class="simplebar-track simplebar-vertical" style="visibility: visible;">
+        <div class="simplebar-scrollbar" style="height: 83px; transform: translate3d(0px, 0px, 0px); display: block;"></div>
+      </div>
+    </div>
+    <header>
+      <div class="topbar d-flex align-items-center">
+        <nav class="navbar navbar-expand">
+          <div class="search-bar flex-grow-1">
+            <!-- Mobile Navigation Menu -->
+            <div class="mobile-nav-menu d-md-none">
+              <div class="dropdown">
+                <button class="btn mobile-menu-btn" type="button" id="mobileMenuBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bx bx-menu"></i>
+                </button>
+                <ul class="dropdown-menu mobile-dropdown-menu" aria-labelledby="mobileMenuBtn">
+                  <li><a class="dropdown-item" href="{% url 'all_profiles' %}"><i class="bx bxs-dashboard"></i> Dashboard</a></li>
+                  <li><a class="dropdown-item active" href="{% url 'user_profile' %}"><i class="bx bx-user-circle"></i> My Profile</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="{% url 'all_profiles' %}"><i class="bx bx-right-arrow-alt"></i> Browse Profiles</a></li>
+                  <li><a class="dropdown-item" href="{% url 'shortlisted_profiles' %}"><i class="bx bx-right-arrow-alt"></i> My Shortlisted</a></li>
+                  <li><a class="dropdown-item" href="{% url 'create_profile' %}"><i class="bx bx-right-arrow-alt"></i> Create Profile</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="{% url 'payment' %}"><i class="bx bx-wallet"></i> Payment</a></li>
+                  <li><a class="dropdown-item" href="{% url 'ebook' %}"><i class="bx bx-book"></i> Ebook</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="user-box dropdown">
+            <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="{{user_avatar|default:''}}" class="user-img" alt="user avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+              <div class="user-img user-avatar-fallback">{{username|first|upper|default:'U'}}</div>
+              <div class="user-info ps-3 d-none d-md-block">
+                <p class="user-name mb-0">{{username}}</p>
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a href="{% url 'logout_user' %}" class="dropdown-item"><i class='bx bx-log-out-circle'></i> Logout</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <div class="page_wrapper">
+      <div class="page-content">
+        <div class="container" style="max-width: 900px; margin: 0 auto;">
+          
+          <!-- Profile Header Card -->
+          <div class="profile-header-card">
+            {% if user.profile_pic %}
+            <img src="{{user_avatar|default:''}}" alt="Profile Picture" class="profile-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="profile-avatar-placeholder" style="display: none;">{{username|first|upper|default:'U'}}</div>
+            {% else %}
+            <div class="profile-avatar-placeholder">{{username|first|upper|default:'U'}}</div>
+            {% endif %}
+            <div class="profile-name">{{username}}</div>
+            {% if user.email %}
+            <div class="profile-email">{{user.email}}</div>
+            {% endif %}
+            <div class="profile-stats">
+              <div class="stat-item">
+                <div class="stat-value">{{user.phone_number|default:'N/A'}}</div>
+                <div class="stat-label">Phone</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">{% if payment_done %}✓{% else %}⚠️{% endif %}</div>
+                <div class="stat-label">Status</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit Form Card -->
+          <div class="form-card">
+            <h2 class="text-3xl font-semibold montserrat mb-4" style="color: #f97718; display: flex; align-items: center; gap: 10px;">
+              <i class="bx bx-edit"></i> Edit Your Information
+            </h2>
+            
+            {% if messages %}
+              {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show poppins" role="alert">
+                {% if 'success' in message.tags %}✓{% else %}⚠️{% endif %}
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+              {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'user_profile' %}" enctype="multipart/form-data">
+              {% csrf_token %}
+              
+              <!-- Profile Picture -->
+              <div class="form-group text-center">
+                <label class="form-label">📷 Profile Picture</label>
+                <div class="file-input-wrapper">
+                  <label class="file-input-label">
+                    {% if user.profile_pic %}Change Picture{% else %}Upload Picture{% endif %}
+                  </label>
+                  {{form.profile_pic}}
+                </div>
+              </div>
+              
+              <div class="section-title">👤 Personal Information</div>
+              
+              <!-- Personal Information -->
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    {{form.first_name}}
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">Last Name</label>
+                    {{form.last_name}}
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">Father's Name</label>
+                    {{form.father_name}}
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">📧 Email Address</label>
+                    {{form.email}}
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">📱 Phone Number</label>
+                    {{form.phone_number}}
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">📱 Business Phone Number</label>
+                    {{form.business_phone_number}}
+                  </div>
+                </div>
+              </div>
+              
+              <div class="section-title">📍 Address Information</div>
+              
+              <!-- Address Information -->
+              <div class="form-group">
+                <label class="form-label">Current Address</label>
+                {{form.current_address}}
+              </div>
+              
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="form-label">Native Village</label>
+                    {{form.native_village}}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="form-label">District</label>
+                    {{form.district}}
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="form-label">Tehsil</label>
+                    {{form.tehsil}}
+                  </div>
+                </div>
+              </div>
+              
+              <div class="section-title">💼 Business Information</div>
+              
+              <!-- Business Information -->
+              <div class="form-group">
+                <label class="form-label">Business Address</label>
+                {{form.business_address}}
+              </div>
+              
+              <div class="text-center">
+                <button type="submit" class="submit-btn">
+                  <i class="bx bx-save"></i> Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="bg-black py-2 text-white poppins">
+      <p class="text-center">Copyright &copy; 2024 Saryu Parivar. All Rights Reserved.</p>
+      <p class="text-center mb-0">Made by <a href="https://www.eagleincloud.io" target="_blank" rel="noopener noreferrer" style="color: #f97718; text-decoration: none;">Eagle In Cloud</a></p>
+    </footer>
+  </section>
+  
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/simplebar@latest/dist/simplebar.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/metisMenu/3.0.7/metisMenu.min.js"></script>
+  <script src="https://unpkg.com/boxicons@2.1.2/dist/boxicons.js"></script>
+  <script src="{% static 'js/script.js' %}"></script>
+  
+  <script>
+    // Initialize SimpleBar for sidebar scrolling
+    document.addEventListener('DOMContentLoaded', function() {
+      const sidebarWrapper = document.querySelector('.sidebar_wrapper[data-simplebar]');
+      if (sidebarWrapper && !sidebarWrapper.simpleBarInstance) {
+        new SimpleBar(sidebarWrapper, {
+          autoHide: false,
+          scrollbarMinSize: 100
+        });
+        sidebarWrapper.simpleBarInstance = true;
+      }
+      
+      // Initialize MetisMenu
+      if (typeof MetisMenu !== 'undefined') {
+        new MetisMenu('#menu');
+      }
+    });
+  </script>
+  <!-- Support Widget -->
+  {% include 'includes/support_widget.html' %}
+</body>
+</html>
